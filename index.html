@@ -1,500 +1,245 @@
 <!DOCTYPE html>
 <html lang="id">
-<head> <link rel="stylesheet" href="style.css">
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ayyasy Muhammad Iqbal - Portfolio</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: #1a1a1a;
-            background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
-        }
-
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 50px;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border-bottom: 2px solid #FF1B6D;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .logo {
-            font-size: 24px;
-            font-weight: 700;
-            background: linear-gradient(135deg, #FF1B6D, #00D4FF);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        nav a {
-            color: #333;
-            text-decoration: none;
-            margin: 0 20px;
-            font-weight: 500;
-            transition: 0.3s;
-            cursor: pointer;
-        }
-
-        nav a:hover {
-            color: #FF1B6D;
-        }
-
-        .hero {
-            padding: 100px 50px;
-            text-align: center;
-            background: linear-gradient(135deg, #FF1B6D 0%, #00D4FF 50%, #00F5A0 100%);
-            min-height: 500px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            color: white;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            width: 300px;
-            height: 300px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            top: -100px;
-            right: -100px;
-            animation: float 6s ease-in-out infinite;
-        }
-
-        .hero::after {
-            content: '';
-            position: absolute;
-            width: 200px;
-            height: 200px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            bottom: -50px;
-            left: -50px;
-            animation: float 8s ease-in-out infinite reverse;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-20px); }
-        }
-
-        .hero h1 {
-            font-size: 56px;
-            margin-bottom: 20px;
-            position: relative;
-            z-index: 1;
-        }
-
-        .hero p {
-            font-size: 24px;
-            margin-bottom: 30px;
-            position: relative;
-            z-index: 1;
-            opacity: 0.95;
-        }
-
-        .cta-button {
-            display: inline-block;
-            padding: 15px 40px;
-            background: white;
-            color: #FF1B6D;
-            text-decoration: none;
-            border-radius: 50px;
-            font-weight: 700;
-            transition: 0.3s;
-            position: relative;
-            z-index: 1;
-            font-size: 16px;
-            cursor: pointer;
-            border: none;
-        }
-
-        .cta-button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-        }
-
-        section {
-            padding: 80px 50px;
-        }
-
-        h2 {
-            font-size: 42px;
-            margin-bottom: 50px;
-            text-align: center;
-            position: relative;
-        }
-
-        .about h2 {
-            color: #FF1B6D;
-        }
-
-        .about p {
-            font-size: 18px;
-            color: #555;
-            max-width: 800px;
-            margin: 0 auto 20px;
-            text-align: center;
-            line-height: 1.8;
-        }
-
-        .skills {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            flex-wrap: wrap;
-            margin-top: 30px;
-        }
-
-        .skill-tag {
-            background: linear-gradient(135deg, #00D4FF, #00F5A0);
-            color: white;
-            padding: 10px 20px;
-            border-radius: 25px;
-            font-weight: 600;
-            font-size: 14px;
-        }
-
-        .projects {
-            background: #f9f9f9;
-        }
-
-        .projects h2 {
-            color: #00D4FF;
-        }
-
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .project-card {
-            background: white;
-            border-radius: 15px;
-            padding: 30px;
-            border: 3px solid transparent;
-            transition: 0.3s;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
-            position: relative;
-        }
-
-        .project-card:hover {
-            transform: translateY(-10px);
-            border-color: #FF1B6D;
-            box-shadow: 0 15px 40px rgba(255, 27, 109, 0.3);
-        }
-
-        .project-card.featured {
-            grid-column: 1 / -1;
-            background: linear-gradient(135deg, #FF1B6D 0%, #FF6B9D 100%);
-            color: white;
-            border: none;
-        }
-
-        .project-card.featured h3 {
-            color: white;
-            font-size: 28px;
-        }
-
-        .project-card h3 {
-            font-size: 22px;
-            margin-bottom: 12px;
-            color: #FF1B6D;
-        }
-
-        .project-card p {
-            color: #666;
-            margin-bottom: 15px;
-            line-height: 1.6;
-        }
-
-        .project-card.featured p {
-            color: rgba(255, 255, 255, 0.95);
-        }
-
-        .tech-stack {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 15px;
-        }
-
-        .tech {
-            background: #f0f0f0;
-            color: #333;
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-size: 13px;
-            font-weight: 600;
-        }
-
-        .project-card.featured .tech {
-            background: rgba(255, 255, 255, 0.2);
-            color: white;
-        }
-
-        .project-link {
-            display: inline-block;
-            margin-top: 15px;
-            color: #FF1B6D;
-            text-decoration: none;
-            font-weight: 700;
-            transition: 0.3s;
-        }
-
-        .project-card.featured .project-link {
-            color: white;
-            text-decoration: underline;
-        }
-
-        .project-link:hover {
-            color: #00D4FF;
-        }
-
-        .contact {
-            background: linear-gradient(135deg, #00F5A0 0%, #00D4FF 100%);
-            color: white;
-            text-align: center;
-        }
-
-        .contact h2 {
-            color: white;
-        }
-
-        .contact-info {
-            display: flex;
-            justify-content: center;
-            gap: 40px;
-            flex-wrap: wrap;
-            margin-top: 40px;
-        }
-
-        .contact-item {
-            background: rgba(255, 255, 255, 0.2);
-            padding: 20px 30px;
-            border-radius: 15px;
-            backdrop-filter: blur(10px);
-            transition: 0.3s;
-        }
-
-        .contact-item:hover {
-            background: rgba(255, 255, 255, 0.3);
-            transform: translateY(-5px);
-        }
-
-        .contact-item a {
-            color: white;
-            text-decoration: none;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .contact-icon {
-            font-size: 20px;
-        }
-
-        footer {
-            background: #1a1a1a;
-            color: white;
-            text-align: center;
-            padding: 30px;
-            font-size: 14px;
-        }
-
-        footer p {
-            margin: 5px 0;
-        }
-
-        .gradient-text {
-            background: linear-gradient(135deg, #FF1B6D, #00D4FF);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        @media (max-width: 768px) {
-            nav {
-                padding: 15px 20px;
-                flex-direction: column;
-                gap: 15px;
-            }
-
-            nav a {
-                margin: 0 10px;
-                font-size: 14px;
-            }
-
-            .hero {
-                padding: 60px 20px;
-                min-height: 400px;
-            }
-
-            .hero h1 {
-                font-size: 36px;
-            }
-
-            .hero p {
-                font-size: 18px;
-            }
-
-            section {
-                padding: 50px 20px;
-            }
-
-            h2 {
-                font-size: 32px;
-            }
-
-            .projects-grid {
-                gap: 20px;
-            }
-
-            .contact-info {
-                flex-direction: column;
-                gap: 20px;
-            }
-        }
-    </style>
+    <title>Ayyasy Muhammad Iqbal - Professional Portfolio</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <nav>
-        <div class="logo">Ayyasy.</div>
-        <div>
-            <a onclick="scrollToSection('about')">Tentang</a>
-            <a onclick="scrollToSection('projects')">Project</a>
-            <a onclick="scrollToSection('contact')">Kontak</a>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">Ayyasy</div>
+            <ul class="navbar-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
         </div>
     </nav>
 
-    <section class="hero">
-        <h1>Halo! 👋</h1>
-        <p>Saya <span class="gradient-text">Ayyasy Muhammad Iqbal</span></p>
-        <p style="font-size: 18px; margin-bottom: 40px;">Web Developer & UI/UX Designer</p>
-        <button class="cta-button" onclick="scrollToSection('projects')">Lihat Karya Saya</button>
-    </section>
-
-    <section class="about" id="about">
-        <h2>Tentang Saya</h2>
-        <p>Web Developer & UI/UX Designer dengan pengalaman 1 tahun sambil mengejar pendidikan. Spesialis dalam React untuk development dan Figma untuk design. Passionate tentang menciptakan pengalaman digital yang indah dan fungsional.</p>
-        <div class="skills">
-            <div class="skill-tag">React</div>
-            <div class="skill-tag">Figma Design</div>
-            <div class="skill-tag">Web Development</div>
-            <div class="skill-tag">UI/UX Design</div>
-            <div class="skill-tag">JavaScript</div>
-            <div class="skill-tag">Problem Solving</div>
-        </div>
-    </section>
-
-    <section class="projects" id="projects">
-        <h2>Proyek Terbaik</h2>
-        <div class="projects-grid">
-            <div class="project-card featured">
-                <h3>🔬 SkinDetectAI</h3>
-                <p><strong>Chickenpox And Shingles Herpes Zoster Detection</strong></p>
-                <p>Aplikasi AI untuk deteksi penyakit kulit menggunakan machine learning. Mampu mengidentifikasi chickenpox dan herpes zoster dengan akurasi tinggi menggunakan image recognition.</p>
-                <div class="tech-stack">
-                    <div class="tech">TensorFlow</div>
-                    <div class="tech">OpenCV</div>
-                    <div class="tech">Python</div>
-                    <div class="tech">Ngrok</div>
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-wrapper">
+                <div class="hero-image-box">
+                    <img src="photo.jpg" alt="Ayyasy Muhammad Iqbal" class="hero-image">
                 </div>
-                <a href="https://dainty-cupbearer-landline.ngrok-free.dev" class="project-link" target="_blank">Kunjungi Project →</a>
-            </div>
-
-            <div class="project-card">
-                <h3>🌐 Project Coming Soon</h3>
-                <p>Web development project yang sedang dikembangkan. Stay tuned untuk update berikutnya!</p>
-                <div class="tech-stack">
-                    <div class="tech">React</div>
-                    <div class="tech">Node.js</div>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <h3>🎨 Project Coming Soon</h3>
-                <p>Design project yang sudah selesai. Silakan kunjungi portfolio untuk melihat detail lengkap.</p>
-                <div class="tech-stack">
-                    <div class="tech">Figma</div>
-                    <div class="tech">UI/UX</div>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <h3>💡 Project In Development</h3>
-                <p>Project menarik yang sedang saya kerjakan. More details coming soon!</p>
-                <div class="tech-stack">
-                    <div class="tech">React</div>
-                    <div class="tech">Design</div>
+                <div class="hero-content">
+                    <h1>Ayyasy Muhammad Iqbal</h1>
+                    <p class="hero-subtitle">UI/UX Designer & Web Developer</p>
+                    <p class="hero-description">Passionate about creating beautiful and functional digital experiences through thoughtful design and clean development.</p>
+                    <div class="hero-location">📍 Jakarta, Indonesia</div>
+                    <div class="hero-buttons">
+                        <a href="#projects" class="btn btn-primary">View Projects</a>
+                        <a href="#contact" class="btn btn-outline">Get In Touch</a>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="contact" id="contact">
-        <h2>Hubungi Saya</h2>
-        <p style="font-size: 18px; margin-bottom: 30px; color: rgba(255,255,255,0.95);">Mari berkolaborasi atau sekadar berbincang!</p>
-        <div class="contact-info">
-            <div class="contact-item">
-                <a href="mailto:ayasiqbaljakarta123@gmail.com">
+    <!-- ABOUT SECTION -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Me</h2>
+                <div class="title-underline"></div>
+            </div>
+
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Mahasiswa Informatika Yang Passionate</h3>
+                    <p>Saya adalah mahasiswa <strong>Informatika</strong> di Universitas Bina Sarana Informatika yang passionate tentang <strong>UI/UX Design</strong> dan <strong>Web Development</strong>. Saya percaya bahwa teknologi dan design memiliki kekuatan untuk mengubah cara orang berinteraksi dengan dunia digital.</p>
+                    
+                    <p>Dalam perjalanan saya, saya telah belajar pentingnya <strong>kedisiplinan</strong>, <strong>integritas</strong>, dan <strong>kolaborasi</strong>. Tidak hanya menguasai tools dan teknik, tetapi juga memahami filosofi di balik setiap keputusan design.</p>
+
+                    <p>Saat ini saya mencari kesempatan untuk berkontribusi pada tim yang dinamis dan terus mengembangkan skill di bidang yang saya cintai.</p>
+
+                    <div class="about-quote">
+                        "Design bukan hanya tentang bagaimana tampilannya, tetapi bagaimana cara kerjanya dan bagaimana perasaan pengguna saat menggunakannya."
+                    </div>
+                </div>
+
+                <div class="about-info">
+                    <div class="info-card">
+                        <h4>Pendidikan</h4>
+                        <p>Universitas Bina Sarana Informatika</p>
+                        <p class="info-detail">Program Studi: Informatika</p>
+                        <p class="info-detail">Tahun Masuk: 2024</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>Spesialisasi</h4>
+                        <p>UI/UX Design</p>
+                        <p class="info-detail">Web Development</p>
+                        <p class="info-detail">React.js</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>Nilai Utama</h4>
+                        <p>📌 Kedisiplinan</p>
+                        <p class="info-detail">✅ Jujur</p>
+                        <p class="info-detail">💼 Profesional</p>
+                        <p class="info-detail">🤝 Merangkul</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <div class="section-title">
+                <h2>Skills & Expertise</h2>
+                <div class="title-underline"></div>
+            </div>
+
+            <div class="skills-grid">
+                <div class="skill-box">
+                    <h3>Design</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">UI/UX Design</span>
+                        <span class="skill-tag">Figma</span>
+                        <span class="skill-tag">Wireframing</span>
+                        <span class="skill-tag">Design System</span>
+                    </div>
+                </div>
+
+                <div class="skill-box">
+                    <h3>Frontend</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">HTML/CSS</span>
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">React</span>
+                        <span class="skill-tag">Responsive Design</span>
+                    </div>
+                </div>
+
+                <div class="skill-box">
+                    <h3>Other</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">AI/ML</span>
+                        <span class="skill-tag">Problem Solving</span>
+                        <span class="skill-tag">Communication</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <div class="section-title">
+                <h2>Featured Projects</h2>
+                <div class="title-underline"></div>
+            </div>
+
+            <!-- FEATURED PROJECT -->
+            <div class="project-featured">
+                <div class="project-featured-badge">Featured Project</div>
+                <h3>SkinDetectAI</h3>
+                <p class="project-featured-subtitle">Chickenpox And Shingles Herpes Zoster Detection</p>
+                <p class="project-featured-description">Aplikasi AI yang powerful untuk deteksi penyakit kulit menggunakan machine learning. Sistem ini mampu menganalisis gambar dan memberikan prediksi yang akurat untuk membantu diagnosis dini terhadap chickenpox dan herpes zoster.</p>
+                
+                <div class="project-tech-featured">
+                    <span class="tech-badge">TensorFlow</span>
+                    <span class="tech-badge">Python</span>
+                    <span class="tech-badge">OpenCV</span>
+                    <span class="tech-badge">Ngrok</span>
+                    <span class="tech-badge">AI/ML</span>
+                </div>
+                
+                <a href="https://dainty-cupbearer-landline.ngrok-free.dev" class="btn btn-primary" target="_blank">Visit Project</a>
+            </div>
+
+            <!-- PROJECT GRID -->
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-card-header">
+                        <h3>UI/UX Design System</h3>
+                        <span class="project-emoji">🎨</span>
+                    </div>
+                    <p>Comprehensive design system untuk startup tech dengan component library lengkap dan color palette yang konsisten.</p>
+                    <div class="project-tech">
+                        <span class="tech-badge-small">Figma</span>
+                        <span class="tech-badge-small">Design System</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-card-header">
+                        <h3>Web Portfolio</h3>
+                        <span class="project-emoji">💻</span>
+                    </div>
+                    <p>Website portofolio modern dengan design clean, responsive di semua device, dan smooth interactions.</p>
+                    <div class="project-tech">
+                        <span class="tech-badge-small">HTML/CSS</span>
+                        <span class="tech-badge-small">JavaScript</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-card-header">
+                        <h3>React Application</h3>
+                        <span class="project-emoji">⚛️</span>
+                    </div>
+                    <p>Full-stack application built with React featuring state management, API integration, dan modern UI components.</p>
+                    <div class="project-tech">
+                        <span class="tech-badge-small">React</span>
+                        <span class="tech-badge-small">JavaScript</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Let's Connect</h2>
+                <div class="title-underline"></div>
+            </div>
+
+            <p class="contact-intro">Saya selalu terbuka untuk peluang baru dan collaboration. Mari kita ciptakan sesuatu yang amazing bersama!</p>
+
+            <div class="contact-grid">
+                <a href="mailto:ayasiqbaljakarta123@gmail.com" class="contact-card">
                     <span class="contact-icon">✉️</span>
-                    <span>Email</span>
+                    <h3>Email</h3>
+                    <p>ayasiqbaljakarta123@gmail.com</p>
                 </a>
-                <p style="font-size: 13px; margin-top: 5px;">ayasiqbaljakarta123@gmail.com</p>
-            </div>
-            <div class="contact-item">
-                <a href="https://github.com/ayasiqbaljakarta123-hub" target="_blank">
+
+                <a href="https://github.com/ayasiqbaljakarta123-hub" target="_blank" class="contact-card">
                     <span class="contact-icon">💻</span>
-                    <span>GitHub</span>
+                    <h3>GitHub</h3>
+                    <p>ayasiqbaljakarta123-hub</p>
                 </a>
-                <p style="font-size: 13px; margin-top: 5px;">ayasiqbaljakarta123-hub</p>
-            </div>
-            <div class="contact-item">
-                <a href="https://instagram.com/ayysymhql" target="_blank">
+
+                <a href="https://instagram.com/ayysymhql" target="_blank" class="contact-card">
                     <span class="contact-icon">📸</span>
-                    <span>Instagram</span>
+                    <h3>Instagram</h3>
+                    <p>@ayysymhql</p>
                 </a>
-                <p style="font-size: 13px; margin-top: 5px;">@ayysymhql</p>
             </div>
         </div>
     </section>
 
-    <footer>
-        <p>© 2024 Ayyasy Muhammad Iqbal. All rights reserved.</p>
-        <p>Designed & Built with <span style="color: #FF1B6D;">❤️</span> using Web Development Skills</p>
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Ayyasy Muhammad Iqbal. All rights reserved.</p>
+            <p>Designed & Built with Care</p>
+        </div>
     </footer>
 
-    <script>
-        function scrollToSection(sectionId) {
-            const section = document.getElementById(sectionId);
-            if (section) {
-                section.scrollIntoView({ behavior: 'smooth' });
-            }
-        }
-    </script>
     <script src="script.js"></script>
 </body>
 </html>
